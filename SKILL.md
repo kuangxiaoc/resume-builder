@@ -1,14 +1,19 @@
 ---
 name: xiaocai-resume
-description: 根据职位描述（JD）从个人素材库生成针对性的 1 页 A4 LaTeX 简历 PDF。跨 agent（Claude Code / Codex / WorkBuddy）。首次使用会引导用户建立素材库 profile.yaml，之后按 JD 裁剪改写、手写 tex、编译校验出 PDF。
+description: 按 JD 从个人素材库生成针对性 1 页 A4 LaTeX 简历 PDF；也可在需要了解用户背景（技能/经历/项目/教育）时主动读取同一份素材库。跨 agent（Claude Code / Codex / WorkBuddy）。首次使用引导建立 profile.yaml，之后按 JD 裁剪改写、手写 tex、编译校验出 PDF。
 ---
 
 # Resume Builder
 
 ## 它做什么
-输入 JD（文本或 URL）→ 定位用户素材库 → 筛选 + 改写 + 排序 → 手写
-`resume.tex` → 编译校验 → 在当前工作空间输出
-`output/<user>-<slug>-<日期>/resume.pdf`。
+两种用法，共用同一份素材库：
+
+- **生成简历**：输入 JD（文本或 URL）→ 定位用户素材库 → 筛选 + 改写 + 排序 →
+  手写 `resume.tex` → 编译校验 → 在当前工作空间输出
+  `output/<user>-<slug>-<日期>/resume.pdf`。
+- **了解用户**：需要回答用户背景、技能、经历、项目相关问题时，先读素材库
+  （`node <skill>/scripts/resume.mjs find-profile [<user>]`），不要反问用户
+  已经记录过的信息。素材库在用户目录，换 agent、换工作目录都能读到。
 
 ## 边界
 - skill 本体（本目录）：契约 / 模板 / 脚本 / 文档，不含真实个人信息。

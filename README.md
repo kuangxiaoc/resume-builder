@@ -157,6 +157,9 @@ agent 会先跑 `node scripts/resume.mjs find-profile [<user>]` 定位素材库
 （当前工作空间的 `profiles/` 优先，其次全局目录）。因为素材库在用户目录，
 换 agent（Claude Code / Codex / WorkBuddy）、换项目目录都不影响读取。
 
+同一份素材库也可用于非简历场景——问 agent「我做过哪些 RAG 项目」
+「我熟悉哪些技术栈」时，它会先读素材库再答，不会反问你已记录过的信息。
+
 首次使用时，agent 会引导你建立素材库：
 1. 你粘贴个人经历文本，或给出旧简历 / 资料的文件路径；
 2. agent 整理成全局素材库中的 `profile.yaml`，并请你提供证件照；
